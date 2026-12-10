@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Happy Birthday Sister ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="./config.js"></script>
+  <style>
+    :root {
+      --bg: #fdf8f4;
+      --card: #ffffff;
+      --ink: #231c2e;
+      --muted: #675e75;
+      --coral: #e85d75;
+      --coral-soft: #fdecef;
+      --plum: #5b3765;
+      --amber: #f4a259;
+      --mint: #e7f6f2;
+      --lavender: #f1ecfa;
+      --border: rgba(35, 28, 46, 0.12);
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+    body { min-height: 100svh; overflow-x: hidden; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+    button { font: inherit; color: inherit; cursor: pointer; background: none; border: none; -webkit-tap-highlight-color: transparent; }
+    img { display: block; max-width: 100%; }
+
+    .hidden { display: none !important; }
+    .container { width: min(1080px, 92vw); margin: 0 auto; position: relative; z-index: 2; }
+
+    /* Soft Pastel Ambient Shapes */
+    .bg-blobs {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(232, 93, 117, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(244, 162, 89, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 88%, rgba(91, 55, 101, 0.10), transparent 48%);
+    }
+
+    .pill-tag {
+      display: inline-block; padding: 0.42rem 0.95rem; border-radius: 999px;
+      background: var(--coral-soft); color: var(--coral);
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      margin-bottom: 0.85rem;
+    }
+
+    .section { padding: 5.2rem 0; position: relative; }
+    .section-head { text-align: center; max-width: 620px; margin: 0 auto 3rem; }
+    .section-title { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; line-height: 1.1; }
+    .section-sub { color: var(--muted); margin-top: 0.75rem; line-height: 1.7; font-size: 0.96rem; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      min-height: 48px; padding: 0.85rem 1.75rem; border-radius: 999px;
+      background: linear-gradient(135deg, var(--coral), #d94862); color: #fff;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      box-shadow: 0 12px 26px rgba(232, 93, 117, 0.28);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(232, 93, 117, 0.38); }
+
+    .btn-soft {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      min-height: 46px; padding: 0.8rem 1.5rem; border-radius: 999px;
+      background: var(--card); border: 1.5px solid var(--border); color: var(--ink);
+      font-size: 0.76rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      transition: all 0.22s ease;
+    }
+    .btn-soft:hover { border-color: var(--coral); color: var(--coral); }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.75s ease, transform 0.75s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* 1. PIN LOCK SCREEN */
+    #lock-screen {
+      position: fixed; inset: 0; z-index: 60;
+      display: grid; place-items: center; padding: 1.5rem;
+      background: linear-gradient(160deg, #fdf8f4, #f8edf1);
+      transition: opacity 0.5s ease;
+    }
+    .lock-box {
+      width: min(370px, 100%); background: var(--card); padding: 2.2rem 1.75rem;
+      border-radius: 30px; text-align: center;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(35, 28, 46, 0.09);
+    }
+    .dots { display: flex; justify-content: center; gap: 0.85rem; margin: 1.35rem 0 1.6rem; }
+    .dot {
+      width: 14px; height: 14px; border-radius: 999px;
+      border: 2px solid rgba(232, 93, 117, 0.45); transition: all 0.2s ease;
+    }
+    .dot.on { background: var(--coral); border-color: var(--coral); transform: scale(1.15); }
+    .dots.shake { animation: shake 0.38s ease; }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-5px); }
+    }
+    .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; }
+    .pad-btn {
+      min-height: 54px; border-radius: 16px; background: var(--bg);
+      border: 1px solid var(--border); font-size: 1.15rem; font-weight: 600;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .pad-btn:active { transform: scale(0.93); background: var(--coral-soft); color: var(--coral); }
+    .lock-msg { min-height: 1.3rem; margin-top: 0.9rem; font-size: 0.8rem; color: var(--coral); font-weight: 500; }
+
+    /* 2. HERO */
+    .hero { min-height: 94svh; display: flex; align-items: center; padding: 3.5rem 0; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
+    .hero-title { font-family: var(--serif); font-size: clamp(2.7rem, 6.5vw, 4.9rem); font-weight: 700; line-height: 1.04; }
+    .hero-title span { color: var(--coral); font-style: italic; }
+    .hero-msg { color: var(--muted); font-size: 1.02rem; line-height: 1.8; margin: 1.3rem 0 1.8rem; max-width: 520px; }
+
+    .cd-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.7rem; max-width: 410px; margin-bottom: 2rem; }
+    .cd-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 0.85rem 0.5rem; text-align: center;
+      box-shadow: 0 10px 24px rgba(35, 28, 46, 0.04);
+    }
+    .cd-num { font-family: var(--serif); font-size: 1.85rem; font-weight: 700; color: var(--plum); line-height: 1; }
+    .cd-lbl { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-top: 0.3rem; }
+
+    .hero-polaroid {
+      background: var(--card); padding: 14px 14px 44px; border-radius: 26px;
+      border: 1px solid var(--border);
+      box-shadow: 0 26px 55px rgba(35, 28, 46, 0.12);
+      transform: rotate(2deg);
+    }
+    .hero-polaroid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; }
+    .hero-polaroid-cap {
+      text-align: center; margin-top: 0.9rem; font-family: var(--serif);
+      font-style: italic; font-size: 1.2rem; color: var(--plum);
+    }
+
+    /* 3. SCRAPBOOK TIMELINE */
+    .tl-grid { display: grid; gap: 1.8rem; }
+    .tl-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 26px;
+      padding: 1.4rem; display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 2rem; align-items: center;
+      box-shadow: 0 14px 34px rgba(35, 28, 46, 0.05);
+    }
+    .tl-card:nth-child(even) .tl-photo { order: 2; }
+    .tl-photo { border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 3; }
+    .tl-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .tl-title { font-family: var(--serif); font-size: 1.8rem; margin: 0.25rem 0 0.65rem; }
+    .tl-cap { color: var(--muted); line-height: 1.75; font-size: 0.95rem; }
+
+    /* 4. STICKY NOTES */
+    .notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1.25rem; }
+    .sticky-note {
+      padding: 1.8rem; border-radius: 22px; border: 1px solid var(--border);
+      transition: transform 0.25s ease, box-shadow 0.25s ease; cursor: pointer;
+    }
+    .sticky-note:nth-child(1) { background: var(--coral-soft); transform: rotate(-1deg); }
+    .sticky-note:nth-child(2) { background: var(--mint); transform: rotate(1.2deg); }
+    .sticky-note:nth-child(3) { background: var(--lavender); transform: rotate(-0.8deg); }
+    .sticky-note:nth-child(4) { background: #fff5e6; transform: rotate(1deg); }
+    .sticky-note:hover { transform: translateY(-5px) rotate(0deg); box-shadow: 0 18px 36px rgba(35, 28, 46, 0.09); }
+    .sticky-note h3 { font-family: var(--serif); font-size: 1.5rem; margin: 0.45rem 0 0.6rem; }
+    .sticky-note p { color: var(--muted); line-height: 1.7; font-size: 0.92rem; }
+
+    /* 5. GALLERY + LIGHTBOX */
+    .gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 1rem; }
+    .gal-item {
+      background: var(--card); padding: 10px 10px 34px; border-radius: 20px;
+      border: 1px solid var(--border); cursor: pointer;
+      box-shadow: 0 12px 26px rgba(35, 28, 46, 0.06);
+      transition: transform 0.25s ease;
+    }
+    .gal-item:hover { transform: translateY(-4px); }
+    .gal-item img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 13px; }
+    .gal-item span { display: block; text-align: center; margin-top: 0.65rem; font-family: var(--serif); font-style: italic; font-size: 1rem; }
+
+    #lightbox {
+      position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 1.5rem;
+      background: rgba(35, 28, 46, 0.88); backdrop-filter: blur(8px);
+    }
+    .lb-box { max-width: min(740px, 92vw); text-align: center; }
+    .lb-box img { max-height: 75svh; margin: 0 auto; border-radius: 20px; border: 4px solid #fff; }
+
+    /* 6. BROTHER'S LETTER */
+    .letter-card {
+      max-width: 720px; margin: 0 auto; background: var(--card);
+      border-radius: 28px; border: 1px solid var(--border);
+      padding: clamp(2rem, 5vw, 3.4rem);
+      box-shadow: 0 22px 50px rgba(35, 28, 46, 0.07);
+    }
+    .letter-card p { line-height: 1.9; color: var(--ink); font-size: 1.02rem; margin-bottom: 1.15rem; }
+    .letter-sign { font-family: var(--serif); font-style: italic; font-size: 1.45rem; color: var(--coral); margin-top: 1.4rem; }
+
+    /* 7. TREAT VOUCHERS */
+    .voucher-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 1.25rem; }
+    .voucher {
+      background: var(--card); border: 2px dashed rgba(232, 93, 117, 0.45);
+      border-radius: 22px; padding: 1.75rem; cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .voucher:hover { transform: translateY(-3px); border-color: var(--coral); }
+    .voucher.claimed { background: var(--coral-soft); border-style: solid; border-color: var(--coral); }
+    .voucher h3 { font-family: var(--serif); font-size: 1.45rem; margin: 0.4rem 0 0.6rem; }
+    .voucher p { color: var(--muted); font-size: 0.92rem; line-height: 1.65; margin-bottom: 1.15rem; }
+    .voucher-pill {
+      display: inline-block; padding: 0.4rem 0.9rem; border-radius: 999px;
+      background: var(--bg); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .voucher.claimed .voucher-pill { background: var(--coral); color: #fff; }
+
+    /* 8. CUSTOM AUDIO PLAYER */
+    .music-card {
+      max-width: 600px; margin: 0 auto; background: var(--card);
+      border: 1px solid var(--border); border-radius: 26px; padding: 1.5rem 1.75rem;
+      display: flex; align-items: center; gap: 1.3rem;
+      box-shadow: 0 18px 42px rgba(35, 28, 46, 0.07);
+    }
+    .music-cover { width: 88px; height: 88px; border-radius: 18px; object-fit: cover; flex-shrink: 0; }
+    .music-body { flex: 1; min-width: 0; }
+    .music-bar { height: 7px; border-radius: 999px; background: var(--lavender); overflow: hidden; cursor: pointer; margin: 0.85rem 0 0.5rem; }
+    .music-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--coral), var(--amber)); }
+
+    /* 9. INTERACTIVE CAKE */
+    .cake-box {
+      max-width: 640px; margin: 0 auto; background: var(--card);
+      border: 1px solid var(--border); border-radius: 30px; padding: 2.6rem 1.5rem; text-align: center;
+      box-shadow: 0 22px 50px rgba(35, 28, 46, 0.07);
+    }
+    .cake-stage { position: relative; width: 240px; height: 210px; margin: 1.4rem auto 1rem; }
+    .cake-base {
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+      width: 230px; height: 16px; border-radius: 999px; background: #e6dce8;
+    }
+    .tier-bottom {
+      position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%);
+      width: 190px; height: 64px; border-radius: 18px 18px 10px 10px;
+      background: linear-gradient(180deg, #ff9ebb, #e85d75);
+      border-top: 8px solid #fff;
+    }
+    .tier-top {
+      position: absolute; bottom: 84px; left: 50%; transform: translateX(-50%);
+      width: 136px; height: 52px; border-radius: 16px 16px 8px 8px;
+      background: linear-gradient(180deg, #ffc49b, #f4a259);
+      border-top: 7px solid #fff;
+    }
+    .candles {
+      position: absolute; bottom: 136px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 20px;
+    }
+    .candle {
+      position: relative; width: 10px; height: 40px; border-radius: 4px; cursor: pointer;
+      background: repeating-linear-gradient(45deg, #fff, #fff 4px, #5b3765 4px, #5b3765 8px);
+    }
+    .flame {
+      position: absolute; top: -21px; left: 50%; transform: translateX(-50%);
+      width: 14px; height: 21px; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 70%, #fff9d6, #ffbe55 55%, #ff6b35);
+      box-shadow: 0 0 16px rgba(255, 165, 60, 0.85);
+      animation: flame 0.25s infinite alternate;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .candle.out .flame { opacity: 0; transform: translateX(-50%) scale(0.2); animation: none; }
+    @keyframes flame {
+      from { transform: translateX(-50%) scale(1) rotate(-2deg); }
+      to { transform: translateX(-50%) scale(1.08, 0.94) rotate(2deg); }
+    }
+    .wish-line { min-height: 1.7rem; font-family: var(--serif); font-size: 1.35rem; color: var(--plum); margin: 0.8rem 0 1.3rem; }
+
+    /* Finale */
+    .finale-card {
+      max-width: 720px; margin: 0 auto; text-align: center; padding: 3.2rem 2rem;
+      border-radius: 30px; background: linear-gradient(145deg, #5b3765, #3d2245); color: #fff;
+    }
+    .finale-card p { color: rgba(255, 255, 255, 0.84); line-height: 1.8; max-width: 530px; margin: 1rem auto 2rem; }
+    .bonus-box {
+      margin-top: 1.5rem; padding: 1.2rem; border-radius: 18px;
+      background: rgba(255, 255, 255, 0.12); font-family: var(--serif); font-size: 1.2rem;
+    }
+    footer { text-align: center; padding: 2rem 1rem 3rem; color: var(--muted); font-size: 0.82rem; position: relative; z-index: 2; }
+    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 99; }
+
+    @media (max-width: 820px) {
+      .hero-grid, .tl-card { grid-template-columns: 1fr; }
+      .tl-card:nth-child(even) .tl-photo { order: 0; }
+      .hero-polaroid { max-width: 370px; margin: 0 auto; transform: none; }
+      .music-card { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-blobs"></div>
+  <canvas id="confetti"></canvas>
+
+  <!-- 1. PIN GATE -->
+  <div id="lock-screen">
+    <div class="lock-box">
+      <span class="pill-tag">Private Birthday Page</span>
+      <h2 class="serif" style="font-size: 1.85rem;" id="lock-heading">For My Sister</h2>
+      <p style="color: var(--muted); font-size: 0.88rem; margin-top: 0.35rem;">Enter your 4-digit PIN to unlock</p>
+      <div class="dots" id="dots">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+      <div class="pad" id="pad"></div>
+      <div class="lock-msg" id="lock-msg"></div>
+      <button id="hint-btn" class="btn-soft" style="margin-top:0.4rem; min-height:36px; padding:0.4rem 1rem;">Need a hint?</button>
+    </div>
+  </div>
+
+  <!-- 2. MAIN PAGE -->
+  <main id="app" class="hidden">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill-tag" id="hero-badge">Best Sister Ever</span>
+          <h1 class="hero-title"><span id="hero-head">Happy Birthday,</span><br /><span id="hero-name">Didi</span></h1>
+          <p class="hero-msg" id="hero-msg"></p>
+          <div id="cd-area"></div>
+          <div style="display:flex; gap:0.8rem; flex-wrap:wrap;">
+            <a href="#memories" class="btn-primary">Open Scrapbook ↓</a>
+            <a href="#cake" class="btn-soft">Make A Wish 🎂</a>
+          </div>
+        </div>
+        <div class="hero-polaroid">
+          <img id="hero-img" alt="Sister portrait" />
+          <div class="hero-polaroid-cap" id="hero-cap">Birthday Queen ✨</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="section" id="memories">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="pill-tag">Scrapbook</span>
+          <h2 class="section-title" id="tl-title">Growing Up Together</h2>
+          <p class="section-sub" id="tl-sub"></p>
+        </div>
+        <div class="tl-grid" id="tl-grid"></div>
+      </div>
+    </section>
+
+    <!-- Sticky Notes -->
+    <section class="section" id="notes">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="pill-tag">Appreciation</span>
+          <h2 class="section-title" id="notes-title">Sticky Notes For You</h2>
+          <p class="section-sub" id="notes-sub"></p>
+        </div>
+        <div class="notes-grid" id="notes-grid"></div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="pill-tag">Photo Wall</span>
+          <h2 class="section-title" id="gal-title">Sibling Hall of Fame</h2>
+          <p class="section-sub" id="gal-sub"></p>
+        </div>
+        <div class="gal-grid" id="gal-grid"></div>
+      </div>
+    </section>
+
+    <!-- Letter -->
+    <section class="section" id="letter">
+      <div class="container">
+        <div class="letter-card reveal">
+          <span class="pill-tag">From Your Brother</span>
+          <h2 class="serif" style="font-size:2rem; margin-bottom:1.3rem;" id="letter-title">A Note From Your Brother</h2>
+          <div id="letter-body"></div>
+          <div class="letter-sign" id="letter-sign"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Treat Vouchers -->
+    <section class="section" id="vouchers">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="pill-tag">Official Perks</span>
+          <h2 class="section-title" id="v-title">Birthday Treat Vouchers</h2>
+          <p class="section-sub" id="v-sub"></p>
+        </div>
+        <div class="voucher-grid" id="v-grid"></div>
+      </div>
+    </section>
+
+    <!-- Optional Music -->
+    <section class="section hidden" id="music-sec">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="pill-tag">Soundtrack</span>
+          <h2 class="section-title">Birthday Song</h2>
+        </div>
+        <div class="music-card reveal" id="music-card">
+          <img id="m-cover" class="music-cover" alt="Song cover" />
+          <div class="music-body">
+            <h3 class="serif" style="font-size:1.5rem;" id="m-title">Birthday Vibes</h3>
+            <p style="color:var(--muted); font-size:0.85rem;" id="m-artist"></p>
+            <div class="music-bar" id="m-bar"><div class="music-fill" id="m-fill"></div></div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <button id="m-btn" class="btn-primary" style="min-height:38px; padding:0.45rem 1.2rem;">▶ Play</button>
+              <span id="m-time" style="font-size:0.78rem; color:var(--muted);">0:00 / 0:00</span>
+            </div>
+            <audio id="m-audio" preload="metadata"></audio>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cake -->
+    <section class="section" id="cake">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="pill-tag">Make A Wish</span>
+          <h2 class="section-title">Blow Out Your Candles</h2>
+        </div>
+        <div class="cake-box reveal">
+          <div class="cake-stage">
+            <div class="candles" id="candles"></div>
+            <div class="tier-top"></div>
+            <div class="tier-bottom"></div>
+            <div class="cake-base"></div>
+          </div>
+          <div class="wish-line" id="wish-line">Tap each candle or click below ✨</div>
+          <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+            <button id="blow-btn" class="btn-primary">Blow Out Candles 🌬️</button>
+            <button id="relight-btn" class="btn-soft">Relight</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Finale -->
+    <section class="section" id="finale">
+      <div class="container">
+        <div class="finale-card reveal">
+          <span class="pill-tag" style="background:rgba(255,255,255,0.16); color:#fff;">Happy Birthday</span>
+          <h2 class="section-title" id="f-head">Make A Big Wish!</h2>
+          <p id="f-msg"></p>
+          <div style="display:flex; gap:0.8rem; justify-content:center; flex-wrap:wrap;">
+            <button id="party-btn" class="btn-primary">Celebrate 🎉</button>
+            <button id="bonus-btn" class="btn-soft" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.3);">Brother's Secret Promise</button>
+          </div>
+          <div id="bonus-box" class="bonus-box hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Made with love for <span id="foot-her"></span> by <span id="foot-him"></span>
+    </footer>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="hidden">
+    <div class="lb-box">
+      <img id="lb-img" alt="Memory" />
+      <p id="lb-cap" style="color:#fff; font-family:var(--serif); font-size:1.3rem; margin:0.9rem 0;"></p>
+      <div style="display:flex; gap:0.7rem; justify-content:center;">
+        <button id="lb-prev" class="btn-soft">← Prev</button>
+        <button id="lb-close" class="btn-primary">Close</button>
+        <button id="lb-next" class="btn-soft">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CFG = window.SISTER_CONFIG || {};
+
+    // Confetti
+    const cvs = document.getElementById("confetti");
+    const ctx = cvs.getContext("2d");
+    let bits = [];
+    function sizeCvs() { cvs.width = innerWidth; cvs.height = innerHeight; }
+    addEventListener("resize", sizeCvs); sizeCvs();
+
+    function popConfetti(n = 90) {
+      const cols = ["#e85d75", "#f4a259", "#5b3765", "#4ea8de", "#52b788"];
+      for (let i = 0; i < n; i++) {
+        bits.push({
+          x: innerWidth * (0.2 + Math.random() * 0.6),
+          y: innerHeight * 0.42,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -6 - Math.random() * 10,
+          s: 6 + Math.random() * 6,
+          c: cols[i % cols.length],
+          r: Math.random() * 6.28,
+          vr: (Math.random() - 0.5) * 0.22,
+          life: 1
+        });
+      }
+    }
+    (function anim() {
+      ctx.clearRect(0, 0, cvs.width, cvs.height);
+      bits = bits.filter(b => b.life > 0);
+      for (const b of bits) {
+        b.x += b.vx; b.y += b.vy; b.vy += 0.28; b.r += b.vr; b.life -= 0.012;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, b.life);
+        ctx.translate(b.x, b.y); ctx.rotate(b.r);
+        ctx.fillStyle = b.c;
+        ctx.fillRect(-b.s/2, -b.s/2, b.s, b.s * 0.6);
+        ctx.restore();
+      }
+      requestAnimationFrame(anim);
+    })();
+
+    // PIN Gate
+    document.title = `Happy Birthday, ${CFG.sisterName || "Sister"} ✨`;
+    document.getElementById("lock-heading").textContent = `For ${CFG.sisterName || "My Sister"}`;
+    let pinBuf = "";
+    const dots = document.querySelectorAll(".dot");
+    const dotsWrap = document.getElementById("dots");
+    const lockMsg = document.getElementById("lock-msg");
+
+    function unlock() {
+      const ls = document.getElementById("lock-screen");
+      ls.style.opacity = "0";
+      setTimeout(() => {
+        ls.classList.add("hidden");
+        document.getElementById("app").classList.remove("hidden");
+        renderPage();
+        popConfetti(85);
+      }, 420);
+    }
+
+    if (sessionStorage.getItem("sister_unlocked") === "yes") unlock();
+
+    function syncDots() { dots.forEach((d, i) => d.classList.toggle("on", i < pinBuf.length)); }
+    function pressKey(k) {
+      if (k === "⌫") { pinBuf = pinBuf.slice(0, -1); syncDots(); return; }
+      if (k === "C") { pinBuf = ""; lockMsg.textContent = ""; syncDots(); return; }
+      if (pinBuf.length >= 4) return;
+      pinBuf += k; syncDots();
+      if (pinBuf.length === 4) {
+        if (pinBuf === String(CFG.pin)) {
+          sessionStorage.setItem("sister_unlocked", "yes");
+          lockMsg.textContent = "Unlocked ✨";
+          setTimeout(unlock, 250);
+        } else {
+          dotsWrap.classList.add("shake");
+          lockMsg.textContent = "Wrong PIN — try again!";
+          setTimeout(() => { dotsWrap.classList.remove("shake"); pinBuf = ""; syncDots(); }, 480);
+        }
+      }
+    }
+    const pad = document.getElementById("pad");
+    ["1","2","3","4","5","6","7","8","9","C","0","⌫"].forEach(k => {
+      const btn = document.createElement("button");
+      btn.className = "pad-btn";
+      btn.textContent = k;
+      btn.addEventListener("click", () => pressKey(k));
+      pad.appendChild(btn);
+    });
+    document.getElementById("hint-btn").addEventListener("click", () => {
+      lockMsg.textContent = CFG.pinHint || "";
+    });
+
+    // Render Page
+    let done = false;
+    function renderPage() {
+      if (done) return;
+      done = true;
+
+      document.getElementById("hero-badge").textContent = CFG.heroBadge || "";
+      document.getElementById("hero-head").textContent = CFG.heroHeadline || "Happy Birthday,";
+      document.getElementById("hero-name").textContent = CFG.sisterName || "Didi";
+      document.getElementById("hero-msg").textContent = CFG.heroMessage || "";
+      document.getElementById("hero-img").src = CFG.heroPhoto || "";
+      document.getElementById("hero-cap").textContent = `${CFG.sisterName || "Sister"} • Birthday Queen ✨`;
+
+      // Countdown
+      const cdArea = document.getElementById("cd-area");
+      const target = new Date(CFG.birthdayDate).getTime();
+      function updateCd() {
+        const diff = target - Date.now();
+        if (isNaN(target) || diff <= 0) {
+          cdArea.innerHTML = `<div class="pill-tag" style="font-size:0.85rem;margin-bottom:1.6rem;">🎉 Today Is Your Birthday! 🎉</div>`;
+          return;
+        }
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff / 3600000) % 24);
+        const m = Math.floor((diff / 60000) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+        cdArea.innerHTML = `
+          <div class="cd-row">
+            <div class="cd-card"><div class="cd-num">${String(d).padStart(2,"0")}</div><div class="cd-lbl">Days</div></div>
+            <div class="cd-card"><div class="cd-num">${String(h).padStart(2,"0")}</div><div class="cd-lbl">Hours</div></div>
+            <div class="cd-card"><div class="cd-num">${String(m).padStart(2,"0")}</div><div class="cd-lbl">Mins</div></div>
+            <div class="cd-card"><div class="cd-num">${String(s).padStart(2,"0")}</div><div class="cd-lbl">Secs</div></div>
+          </div>`;
+      }
+      updateCd(); setInterval(updateCd, 1000);
+
+      // Timeline
+      document.getElementById("tl-title").textContent = CFG.timelineTitle || "";
+      document.getElementById("tl-sub").textContent = CFG.timelineSubtitle || "";
+      const tlGrid = document.getElementById("tl-grid");
+      (CFG.memories || []).forEach(m => {
+        const el = document.createElement("article");
+        el.className = "tl-card reveal";
+        el.innerHTML = `
+          <div class="tl-photo"><img src="${m.photo}" alt="${m.title}" loading="lazy"/></div>
+          <div>
+            <span class="pill-tag">${m.era}</span>
+            <h3 class="tl-title">${m.title}</h3>
+            <p class="tl-cap">${m.caption}</p>
+          </div>`;
+        tlGrid.appendChild(el);
+      });
+
+      // Sticky Notes
+      document.getElementById("notes-title").textContent = CFG.notesTitle || "";
+      document.getElementById("notes-sub").textContent = CFG.notesSubtitle || "";
+      const nGrid = document.getElementById("notes-grid");
+      (CFG.stickyNotes || []).forEach(n => {
+        const card = document.createElement("div");
+        card.className = "sticky-note reveal";
+        card.innerHTML = `<span style="font-size:0.68rem;font-weight:700;letter-spacing:0.16em;color:var(--plum);">${n.tag}</span><h3>${n.title}</h3><p>${n.text}</p>`;
+        nGrid.appendChild(card);
+      });
+
+      // Gallery + Lightbox
+      document.getElementById("gal-title").textContent = CFG.galleryTitle || "";
+      document.getElementById("gal-sub").textContent = CFG.gallerySubtitle || "";
+      const galGrid = document.getElementById("gal-grid");
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lb-img");
+      const lbCap = document.getElementById("lb-cap");
+      let cur = 0;
+      const items = CFG.gallery || [];
+      function openLb(i) {
+        if (!items.length) return;
+        cur = (i + items.length) % items.length;
+        lbImg.src = items[cur].src;
+        lbCap.textContent = items[cur].caption || "";
+        lb.classList.remove("hidden");
+      }
+      items.forEach((it, idx) => {
+        const box = document.createElement("div");
+        box.className = "gal-item reveal";
+        box.innerHTML = `<img src="${it.src}" alt="${it.caption}" loading="lazy"/><span>${it.caption || ""}</span>`;
+        box.addEventListener("click", () => openLb(idx));
+        galGrid.appendChild(box);
+      });
+      document.getElementById("lb-prev").addEventListener("click", () => openLb(cur - 1));
+      document.getElementById("lb-next").addEventListener("click", () => openLb(cur + 1));
+      document.getElementById("lb-close").addEventListener("click", () => lb.classList.add("hidden"));
+      lb.addEventListener("click", (e) => { if (e.target === lb) lb.classList.add("hidden"); });
+
+      // Letter
+      document.getElementById("letter-title").textContent = CFG.letterTitle || "";
+      document.getElementById("letter-body").innerHTML = (CFG.letterParagraphs || []).map(p => `<p>${p}</p>`).join("");
+      document.getElementById("letter-sign").textContent = `${CFG.letterSignoff || ""} ${CFG.brotherName || ""}`;
+
+      // Vouchers
+      document.getElementById("v-title").textContent = CFG.vouchersTitle || "";
+      document.getElementById("v-sub").textContent = CFG.vouchersSubtitle || "";
+      const vGrid = document.getElementById("v-grid");
+      (CFG.vouchers || []).forEach(v => {
+        const box = document.createElement("div");
+        box.className = "voucher reveal";
+        box.innerHTML = `<span class="pill-tag">${v.badge}</span><h3>${v.title}</h3><p>${v.desc}</p><span class="voucher-pill">Tap To Claim</span>`;
+        box.addEventListener("click", () => {
+          const on = box.classList.toggle("claimed");
+          box.querySelector(".voucher-pill").textContent = on ? "Claimed ✓" : "Tap To Claim";
+          if (on) popConfetti(45);
+        });
+        vGrid.appendChild(box);
+      });
+
+      // Music
+      if (CFG.music && CFG.music.audioFile) {
+        document.getElementById("music-sec").classList.remove("hidden");
+        const aud = document.getElementById("m-audio");
+        const btn = document.getElementById("m-btn");
+        const bar = document.getElementById("m-bar");
+        const fill = document.getElementById("m-fill");
+        const tm = document.getElementById("m-time");
+        document.getElementById("m-cover").src = CFG.music.coverPhoto || CFG.heroPhoto || "";
+        document.getElementById("m-title").textContent = CFG.music.trackTitle || "Birthday Song";
+        document.getElementById("m-artist").textContent = CFG.music.artistName || "";
+        aud.src = CFG.music.audioFile;
+
+        const fmt = s => !isFinite(s) ? "0:00" : `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+        btn.addEventListener("click", () => aud.paused ? aud.play().catch(()=>{}) : aud.pause());
+        aud.addEventListener("play", () => btn.textContent = "❚❚ Pause");
+        aud.addEventListener("pause", () => btn.textContent = "▶ Play");
+        aud.addEventListener("loadedmetadata", () => tm.textContent = `0:00 / ${fmt(aud.duration)}`);
+        aud.addEventListener("timeupdate", () => {
+          fill.style.width = (aud.duration ? (aud.currentTime / aud.duration) * 100 : 0) + "%";
+          tm.textContent = `${fmt(aud.currentTime)} / ${fmt(aud.duration)}`;
+        });
+        bar.addEventListener("click", (e) => {
+          if (!aud.duration) return;
+          const r = bar.getBoundingClientRect();
+          aud.currentTime = ((e.clientX - r.left) / r.width) * aud.duration;
+        });
+      }
+
+      // Cake
+      const candlesEl = document.getElementById("candles");
+      const wishLine = document.getElementById("wish-line");
+      function checkCandles() {
+        if (candlesEl.querySelectorAll(".candle:not(.out)").length === 0) {
+          wishLine.textContent = `Happy Birthday, ${CFG.sisterName || "Didi"}! May all your wishes come true ✨`;
+          popConfetti(120);
+        }
+      }
+      for (let i = 0; i < 5; i++) {
+        const c = document.createElement("div");
+        c.className = "candle";
+        c.innerHTML = `<span class="flame"></span>`;
+        c.addEventListener("click", () => { c.classList.add("out"); checkCandles(); });
+        candlesEl.appendChild(c);
+      }
+      document.getElementById("blow-btn").addEventListener("click", () => {
+        candlesEl.querySelectorAll(".candle").forEach((c, idx) => {
+          setTimeout(() => { c.classList.add("out"); if (idx === 4) checkCandles(); }, idx * 100);
+        });
+      });
+      document.getElementById("relight-btn").addEventListener("click", () => {
+        candlesEl.querySelectorAll(".candle").forEach(c => c.classList.remove("out"));
+        wishLine.textContent = "Tap each candle or click below ✨";
+      });
+
+      // Finale
+      document.getElementById("f-head").textContent = CFG.finaleHeadline || "";
+      document.getElementById("f-msg").textContent = CFG.finaleMessage || "";
+      document.getElementById("foot-her").textContent = CFG.sisterName || "";
+      document.getElementById("foot-him").textContent = CFG.brotherName || "";
+      document.getElementById("party-btn").addEventListener("click", () => popConfetti(120));
+      document.getElementById("bonus-btn").addEventListener("click", () => {
+        const b = document.getElementById("bonus-box");
+        b.innerHTML = `<strong>${CFG.secretBonusTitle || ""}</strong><p style="margin-top:0.5rem;font-family:var(--sans);font-size:0.95rem;">${CFG.secretBonusText || ""}</p>`;
+        b.classList.toggle("hidden");
+      });
+
+      const io = new IntersectionObserver(es => {
+        es.forEach(en => { if (en.isIntersecting) en.target.classList.add("visible"); });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+    }
+  </script>
+</body>
+</html>

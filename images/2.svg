@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 960" width="800" height="960">
+  <defs>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff5e6"/>
+      <stop offset="100%" stop-color="#ffe4bf"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="960" fill="url(#g2)"/>
+  <rect x="34" y="34" width="732" height="892" rx="28" fill="none" stroke="#f4a259" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="10 8"/>
+  <circle cx="400" cy="390" r="105" fill="#f4a259" fill-opacity="0.14"/>
+  <path d="M400 305 L421 366 L486 366 L433 404 L453 465 L400 427 L347 465 L367 404 L314 366 L379 366 Z" fill="#f4a259" fill-opacity="0.55"/>
+  <text x="400" y="575" text-anchor="middle" fill="#231c2e" font-family="Georgia, serif" font-weight="bold" font-size="38">Chapter 02</text>
+  <text x="400" y="625" text-anchor="middle" fill="#f4a259" font-family="sans-serif" font-weight="bold" font-size="16" letter-spacing="4">UNFILTERED LAUGHS</text>
+  <text x="400" y="845" text-anchor="middle" fill="#231c2e" font-family="sans-serif" font-size="15" opacity="0.55">Drop your photo in images/ and update config.js</text>
+</svg>
